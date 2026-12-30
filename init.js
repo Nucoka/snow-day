@@ -646,6 +646,7 @@ module.exports = plugin.defineWindow((ctx) => {
   }
   const panels = service("Layout")
   const composer = service("Composer")
+  const sessions = service("Sessions")
   const ask = (fn, other) => {
     try {
       const v = fn()
@@ -657,12 +658,36 @@ module.exports = plugin.defineWindow((ctx) => {
   let hidden = false // окно свёрнуто
   let seen = false // уступ уже хоть раз появлялся
 
+  // Сессия ждёт ответа на вопрос или на разрешение: поверх поля стоит их панель
+  const waiting = () =>
+    ask(() => {
+      const s = sessions && sessions.Routed()
+      return !!s && (s.status === "waiting-question" || s.status === "waiting-permission")
+    }, false)
+
+  // Вложение (фото, файл, цитата) поднимает поле вверх на свою высоту,
+  // которой плагин не знает: снег остался бы лежать поперёк вложения.
+  // Счётчика вложений в API нет, есть только IsEmpty(): черновик не пуст
+  // при пустом тексте — значит, внутри что-то вложено. Защёлка attached:
+  // если фото приложили, а потом начали печатать, оно на месте, хотя текст не пуст
+  let attached = false
+  const hasAttachments = () => {
+    if (!composer || typeof composer.IsEmpty !== "function") return false
+    if (ask(() => composer.IsEmpty(), true)) attached = false
+    else if (!ask(() => composer.Text(), "")) attached = true
+    return attached
+  }
+
   // Поле чата есть только на странице сессии и нового чата
   function ledgeRect(width, height) {
     const kind = app.Route().kind
     if (!CFG.ledge || (kind !== "session" && kind !== "draft")) return null
-    // вместо поля может стоять запрос разрешения или вопрос
-    if (!ask(() => composer.Active(), true)) return null
+    // вместо поля может стоять запрос разрешения или вопрос.
+    // Active() этого не видит: поле на экране формально есть.
+    // Пока панель вопроса/разрешения открыта, уступ не держим:
+    // снег с него осыпается вниз (crumble в layout) и не закрывает варианты ответа.
+    // Вложенное фото/файл поднимает поле вверх — уступ прячем по той же причине
+    if (!ask(() => composer.Active(), true) || waiting() || hasAttachments()) return null
     mode = kind
     const p = CFG[kind]
     let left = CFG.sidebar

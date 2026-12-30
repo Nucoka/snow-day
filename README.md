@@ -7,7 +7,7 @@
 
 - Репозиторий: <https://github.com/Nucoka/snow-day>
 - Релизы: <https://github.com/Nucoka/snow-day/releases>
-- Скачать готовый плагин: [snow-day-v9.0.0.zip](https://github.com/Nucoka/snow-day/releases/download/v9.0.0/snow-day-v9.0.0.zip)
+- Скачать готовый плагин: [snow-day-v9.0.1.zip](https://github.com/Nucoka/snow-day/releases/download/v9.0.1/snow-day-v9.0.1.zip)
 
 ## Возможности
 
@@ -24,7 +24,7 @@
 
 ### Из релиза (проще всего)
 
-1. Скачай [snow-day-v9.0.0.zip](https://github.com/Nucoka/snow-day/releases/download/v9.0.0/snow-day-v9.0.0.zip) со страницы релизов.
+1. Скачай [snow-day-v9.0.1.zip](https://github.com/Nucoka/snow-day/releases/download/v9.0.1/snow-day-v9.0.1.zip) со страницы релизов.
 2. Распакуй так, чтобы получилась папка `snow-day` с `plugin.toml` и `init.js` внутри:
 
    ```
@@ -66,7 +66,7 @@ git clone https://github.com/Nucoka/snow-day.git
 
 ```
 snow-day/
-├── plugin.toml        # манифест плагина (id snow-day, версия 9.0.0, contract 1.22)
+├── plugin.toml        # манифест плагина (id snow-day, версия 9.0.1, contract 1.22)
 ├── init.js            # весь плагин: снег, комки, снеговик, ветер, настройки
 ├── icons/
 │   └── snowflake.svg  # иконка кнопки «Смести снег»
