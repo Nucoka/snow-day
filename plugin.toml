@@ -1,0 +1,6 @@
+id = "snow-day"
+name = "Snow Day"
+version = "9.0.0"
+contract = "1.22"
+description = "Снег над полем чата, снежные комки, снеговик и порывы ветра."
+entry = "init.js"
